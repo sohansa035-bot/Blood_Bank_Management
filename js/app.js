@@ -133,9 +133,9 @@
         <span class="kpi-meta">${totalVolumeLiters} L total ready stock</span>
       </div>
       <div class="kpi-card accent-emerald">
-        <span class="kpi-label">Prelim. Cleared Donors</span>
+        <span class="kpi-label">Prelim. Screen Passed</span>
         <strong class="kpi-value">${prelimCleared.length} <span class="kpi-unit">/ ${state.donors.length}</span></strong>
-        <span class="kpi-meta">Passed initial screen (medical review req.)</span>
+        <span class="kpi-meta">Basic thresholds only (medical assessment req.)</span>
       </div>
       <div class="kpi-card accent-amber">
         <span class="kpi-label">Open Blood Requests</span>
@@ -291,9 +291,22 @@
 
   function handleSettingsSubmit(e) {
     e.preventDefault();
-    const facilityName = document.getElementById('settingFacilityName').value.trim() || 'HemoVault Blood Center';
-    const lowStockThreshold = Math.max(1, Number(document.getElementById('settingLowStock').value) || 2);
-    const cooldownDays = Math.max(28, Number(document.getElementById('settingCooldownDays').value) || 56);
+    const facilityName = document.getElementById('settingFacilityName').value.trim();
+    const lowStockThreshold = Number(document.getElementById('settingLowStock').value);
+    const cooldownDays = Number(document.getElementById('settingCooldownDays').value);
+
+    if (!facilityName) {
+      U.showToast('Facility name is required.', 'error');
+      return;
+    }
+    if (!Number.isInteger(lowStockThreshold) || !U.isValidNumberInRange(lowStockThreshold, 1, 100)) {
+      U.showToast('Low stock threshold must be a whole number between 1 and 100.', 'error');
+      return;
+    }
+    if (!Number.isInteger(cooldownDays) || !U.isValidNumberInRange(cooldownDays, 28, 180)) {
+      U.showToast('Cooldown period must be a whole number between 28 and 180 days.', 'error');
+      return;
+    }
 
     const saved = S.commitState(draft => {
       draft.settings = { facilityName, lowStockThreshold, cooldownDays };
@@ -308,8 +321,12 @@
     ids.forEach(id => {
       const el = document.getElementById(id);
       if (!el) return;
-      el.addEventListener('input', renderFn);
-      el.addEventListener('change', renderFn);
+      if (el.tagName === 'SELECT') {
+        el.addEventListener('change', renderFn);
+      } else {
+        // Avoid 'change' on search inputs so blurring into a row button does not re-render mid-click
+        el.addEventListener('input', renderFn);
+      }
     });
   }
 
@@ -391,6 +408,8 @@
     document.getElementById('bloodGroupStockGrid').addEventListener('click', e => {
       const card = e.target.closest('[data-filter-bg]');
       if (!card) return;
+      document.getElementById('inventorySearch').value = '';
+      document.getElementById('invFilterComponent').value = 'ALL';
       document.getElementById('invFilterBloodGroup').value = card.dataset.filterBg;
       document.getElementById('invFilterStatus').value = 'Available';
       switchView('inventory');

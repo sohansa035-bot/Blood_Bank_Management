@@ -387,6 +387,84 @@
     return null;
   }
 
+  function validateDonor(d) {
+    if (typeof d.name !== 'string' || !d.name.trim()) return `Donor ${d.id} is missing a valid name.`;
+    if (!U.isValidBloodGroup(d.bloodGroup)) return `Donor ${d.id} has an invalid blood group.`;
+    if (!U.isValidNumberInRange(d.age, 18, 65)) return `Donor ${d.id} has an invalid age (must be 18–65).`;
+    if (typeof d.gender !== 'string' || !d.gender.trim()) return `Donor ${d.id} is missing gender.`;
+    if (!U.isValidNumberInRange(d.weight, 40, 200)) return `Donor ${d.id} has an invalid weight (40–200 kg).`;
+    if (!U.isValidNumberInRange(d.hemoglobin, 8, 20)) return `Donor ${d.id} has an invalid hemoglobin value (8–20 g/dL).`;
+    if (typeof d.phone !== 'string' || !d.phone.trim()) return `Donor ${d.id} is missing a phone number.`;
+    if (typeof d.city !== 'string' || !d.city.trim()) return `Donor ${d.id} is missing a city/address.`;
+    if (d.email !== undefined && typeof d.email !== 'string') return `Donor ${d.id} has an invalid email.`;
+    if (d.lastDonation && !U.isValidISODate(d.lastDonation)) return `Donor ${d.id} has an invalid last donation date.`;
+    const total = d.totalDonations === undefined ? 0 : Number(d.totalDonations);
+    if (!Number.isInteger(total) || total < 0) return `Donor ${d.id} has an invalid totalDonations count.`;
+    if (d.deferred !== undefined && typeof d.deferred !== 'boolean') return `Donor ${d.id} has invalid deferred flag.`;
+    if (d.reviewRequired !== undefined && typeof d.reviewRequired !== 'boolean') return `Donor ${d.id} has invalid reviewRequired flag.`;
+    return null;
+  }
+
+  function validateInventoryUnit(bag) {
+    if (!U.isValidBloodGroup(bag.bloodGroup) || !U.isValidComponent(bag.component)) {
+      return `Blood unit ${bag.id} has an invalid blood group or component.`;
+    }
+    if (!U.UNIT_STATUSES.includes(bag.status)) {
+      return `Blood unit ${bag.id} has an invalid status.`;
+    }
+    if (!U.isValidNumberInRange(bag.volume, 50, 600)) {
+      return `Blood unit ${bag.id} has an invalid volume (50–600 mL).`;
+    }
+    if (!U.isValidISODate(bag.collectedDate) || !U.isValidISODate(bag.expiryDate)) {
+      return `Blood unit ${bag.id} has an invalid collection or expiry date.`;
+    }
+    if (bag.expiryDate < bag.collectedDate) {
+      return `Blood unit ${bag.id} expiry date is earlier than collection date.`;
+    }
+    if (typeof bag.storage !== 'string' || !bag.storage.trim()) {
+      return `Blood unit ${bag.id} is missing a storage location.`;
+    }
+    return null;
+  }
+
+  function validateRequest(req) {
+    if (typeof req.patientName !== 'string' || !req.patientName.trim()) return `Request ${req.id} is missing patientName.`;
+    if (typeof req.hospital !== 'string' || !req.hospital.trim()) return `Request ${req.id} is missing hospital.`;
+    if (typeof req.contact !== 'string' || !req.contact.trim()) return `Request ${req.id} is missing contact.`;
+    if (!U.isValidBloodGroup(req.bloodGroup) || !U.isValidComponent(req.component)) {
+      return `Request ${req.id} has an invalid blood group or component.`;
+    }
+    if (!Number.isInteger(req.unitsNeeded) || req.unitsNeeded < 1 || req.unitsNeeded > 20) {
+      return `Request ${req.id} has invalid unitsNeeded (1–20).`;
+    }
+    if (!Number.isInteger(req.fulfilledUnits) || req.fulfilledUnits < 0 || req.fulfilledUnits > req.unitsNeeded) {
+      return `Request ${req.id} has invalid fulfilledUnits.`;
+    }
+    if (!U.URGENCY_LEVELS.includes(req.urgency)) {
+      return `Request ${req.id} has an invalid urgency level.`;
+    }
+    const validStatuses = ['Pending', 'Partially Fulfilled', 'Fulfilled', 'Rejected'];
+    if (!validStatuses.includes(req.status)) {
+      return `Request ${req.id} has an invalid status.`;
+    }
+    if (req.status === 'Fulfilled' && req.fulfilledUnits !== req.unitsNeeded) {
+      return `Request ${req.id} is Fulfilled but fulfilledUnits does not equal unitsNeeded.`;
+    }
+    if (req.status === 'Pending' && req.fulfilledUnits !== 0) {
+      return `Request ${req.id} is Pending but has non-zero fulfilledUnits.`;
+    }
+    if (req.status === 'Partially Fulfilled' && (req.fulfilledUnits <= 0 || req.fulfilledUnits >= req.unitsNeeded)) {
+      return `Request ${req.id} has inconsistent Partially Fulfilled unit counts.`;
+    }
+    if (!U.isValidISODate(req.neededBy)) {
+      return `Request ${req.id} has an invalid neededBy date.`;
+    }
+    if (req.createdAt && !U.isValidISODate(req.createdAt)) {
+      return `Request ${req.id} has an invalid createdAt date.`;
+    }
+    return null;
+  }
+
   function validateStateShape(parsed) {
     if (!U.isPlainObject(parsed)) {
       return { valid: false, error: 'Root stored value is not a JSON object.' };
@@ -409,12 +487,37 @@
       return { valid: false, error: idError };
     }
 
+    for (const donor of parsed.donors) {
+      const err = validateDonor(donor);
+      if (err) return { valid: false, error: err };
+    }
     for (const bag of parsed.inventory) {
-      if (!U.isValidBloodGroup(bag.bloodGroup) || !U.isValidComponent(bag.component)) {
-        return { valid: false, error: `Blood unit ${bag.id} has an invalid blood group or component.` };
+      const err = validateInventoryUnit(bag);
+      if (err) return { valid: false, error: err };
+    }
+    for (const req of parsed.requests) {
+      const err = validateRequest(req);
+      if (err) return { valid: false, error: err };
+    }
+
+    if (parsed.logs) {
+      for (const log of parsed.logs) {
+        if (!U.isPlainObject(log) || typeof log.type !== 'string' || typeof log.message !== 'string') {
+          return { valid: false, error: 'Audit log contains an invalid entry.' };
+        }
       }
-      if (!U.UNIT_STATUSES.includes(bag.status)) {
-        return { valid: false, error: `Blood unit ${bag.id} has an invalid status.` };
+    }
+
+    if (parsed.settings) {
+      const s = parsed.settings;
+      if (typeof s.facilityName !== 'string' || !s.facilityName.trim()) {
+        return { valid: false, error: 'Settings facilityName must be a non-empty string.' };
+      }
+      if (!U.isValidNumberInRange(s.lowStockThreshold, 1, 100)) {
+        return { valid: false, error: 'Settings lowStockThreshold must be between 1 and 100.' };
+      }
+      if (!U.isValidNumberInRange(s.cooldownDays, 28, 180)) {
+        return { valid: false, error: 'Settings cooldownDays must be between 28 and 180.' };
       }
     }
 

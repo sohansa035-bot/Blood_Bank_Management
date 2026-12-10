@@ -71,7 +71,7 @@
       return {
         supported: true,
         compatibleGroups: PACKED_RBC_COMPATIBILITY[recipientGroup],
-        note: 'Packed RBC compatibility based on ABO/Rh red cell antigens.',
+        note: 'Educational reference only (not clinically validated): textbook ABO/Rh red-cell group table.',
         warning: null
       };
     }
@@ -80,7 +80,7 @@
       return {
         supported: true,
         compatibleGroups: WHOLE_BLOOD_COMPATIBILITY[recipientGroup],
-        note: 'Whole Blood contains donor plasma and red cells; requires ABO-identical, Rh-compatible matching.',
+        note: 'Educational reference only (not clinically validated): Whole Blood contains donor plasma and red cells; textbook table restricts to ABO-identical, Rh-compatible groups.',
         warning: null
       };
     }
@@ -89,7 +89,7 @@
       return {
         supported: true,
         compatibleGroups: FFP_COMPATIBILITY[recipientGroup],
-        note: 'Fresh Frozen Plasma compatibility follows plasma antibody rules (distinct from RBC rules).',
+        note: 'Educational reference only (not clinically validated): textbook plasma antibody table (distinct from RBC rules).',
         warning: null
       };
     }

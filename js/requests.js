@@ -95,6 +95,8 @@
     form.reset();
     document.getElementById('reqFormId').value = '';
     document.getElementById('requestModalTitle').textContent = 'Create Blood Request';
+    document.getElementById('reqBloodGroup').disabled = false;
+    document.getElementById('reqComponent').disabled = false;
     document.getElementById('reqNeededBy').value = U.todayISO();
     document.getElementById('reqUnits').value = 1;
 
@@ -111,6 +113,8 @@
       document.getElementById('reqHospital').value = req.hospital;
       document.getElementById('reqBloodGroup').value = req.bloodGroup;
       document.getElementById('reqComponent').value = req.component;
+      document.getElementById('reqBloodGroup').disabled = req.fulfilledUnits > 0;
+      document.getElementById('reqComponent').disabled = req.fulfilledUnits > 0;
       document.getElementById('reqUnits').value = req.unitsNeeded;
       document.getElementById('reqUrgency').value = req.urgency;
       document.getElementById('reqNeededBy').value = req.neededBy;
@@ -161,6 +165,10 @@
       }
       if (payload.unitsNeeded < existing.fulfilledUnits) {
         U.showToast(`Units needed cannot be less than already fulfilled units (${existing.fulfilledUnits}).`, 'error');
+        return;
+      }
+      if (existing.fulfilledUnits > 0 && (payload.bloodGroup !== existing.bloodGroup || payload.component !== existing.component)) {
+        U.showToast('Blood group and component cannot be changed after units have already been issued.', 'error');
         return;
       }
 
@@ -250,11 +258,11 @@
     } else {
       warnBox.hidden = false;
       warnBox.className = 'notice-box mb-sm';
-      warnBox.textContent = 'Reference only: Compatibility suggestions do not replace laboratory crossmatching or clinician approval.';
+      warnBox.textContent = 'Educational reference only (not clinically validated): ABO/Rh listings do not replace laboratory crossmatching, antibody screening, or clinician approval.';
     }
 
     document.getElementById('fulfillInstructions').textContent = compat.supported
-      ? 'Select compatible available units below (ordered by exact match, then First Expired, First Out).'
+      ? 'Select units below after crossmatch verification (ordered by exact match, then First Expired, First Out; non-exact groups are unchecked by default).'
       : `Select exact-group (${req.bloodGroup}) available ${req.component} units below after clinical verification.`;
 
     const listEl = document.getElementById('fulfillUnitList');
@@ -272,7 +280,7 @@
       confirmBtn.disabled = false;
       listEl.innerHTML = matchingUnits.map((u, idx) => {
         const isExact = u.bloodGroup === req.bloodGroup;
-        const autoChecked = compat.supported && idx < remaining ? 'checked' : '';
+        const autoChecked = compat.supported && isExact && idx < remaining ? 'checked' : '';
         return `
           <label class="fulfill-unit-option">
             <div class="fulfill-unit-left">

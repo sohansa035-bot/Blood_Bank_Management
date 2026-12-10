@@ -336,6 +336,8 @@
       return;
     }
 
+    document.getElementById('recordDonationForm').reset();
+
     const select = document.getElementById('donationDonorSelect');
     select.innerHTML = donors.map(d => {
       const screen = evaluatePreliminaryScreening(d);
@@ -415,7 +417,7 @@
       targetDonor.lastDonation = collectedDate;
       targetDonor.totalDonations = (Number(targetDonor.totalDonations) || 0) + 1;
       targetDonor.reviewRequired = false;
-    }, `Recorded medically approved donation (${donor.bloodGroup} ${component}, ${volume} mL) from ${donor.name}.`, 'Donation');
+    }, `Recorded donation with operator-confirmed medical assessment (${donor.bloodGroup} ${component}, ${volume} mL) from ${donor.name}.`, 'Donation');
 
     if (!saved) return;
     U.showToast(`Donation logged! Bag ${bagId} added as ${finalStatus}.`);
