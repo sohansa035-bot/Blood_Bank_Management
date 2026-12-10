@@ -4,6 +4,7 @@ A lightweight, offline-ready Blood Bank Management System built exclusively with
 
 ## Features
 
+- **Landing Homepage**: Responsive dark-navy & crimson healthcare overview featuring a Hero showcase, About section, Call-to-Action, and smooth navigation into the live dashboard.
 - **Operational Dashboard**: Live KPIs (available units, preliminary screened donors, open requests, units expiring within 7 days), interactive 8-group ABO/Rh stock cards, component breakdown bars, urgent request queue, and recent activity feed.
 - **Blood Inventory Management**: Track individual blood bags (`BAG-XXX`) across Whole Blood, Packed RBC, Platelets, and Fresh Frozen Plasma with automatic expiry detection, search, multi-filter controls, validated status transitions (`Available`, `Reserved`, `Quarantined`, `Transfused`, `Expired`), and full CRUD.
 - **Donor Registry & Preliminary Screening**: Manage donor profiles, vitals (weight, hemoglobin), cooldown calculation (configurable, default 56 days), preliminary screening statuses (`Preliminary Pass`, `Requires Review`, `Deferred`), linked donation history, and medically confirmed donation recording that updates donor records and adds a new blood bag atomically.
