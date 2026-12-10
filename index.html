@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Sticky Top Site Navigation -->
+  <!-- Sticky Minimal Editorial Navigation -->
   <header id="siteNavbar" class="site-nav">
     <div class="site-nav-inner">
       <a href="#hero" class="site-brand" data-scroll-target="hero">
@@ -21,7 +21,6 @@
 
       <nav id="siteNavLinks" class="site-nav-links" aria-label="Homepage navigation">
         <a href="#hero" class="site-nav-link active" data-scroll-target="hero">Home</a>
-        <a href="#about" class="site-nav-link" data-scroll-target="about">About</a>
         <a href="#dashboardWorkspace" class="site-nav-link" data-scroll-target="dashboardWorkspace">Dashboard</a>
         <div class="site-nav-mobile-cta">
           <button type="button" class="btn btn-outline-glass btn-sm" data-scroll-target="dashboardWorkspace">Get Started</button>
@@ -43,11 +42,12 @@
     </div>
   </header>
 
-  <!-- SECTION 1: LANDING HOMEPAGE -->
+  <!-- SECTION 1: CINEMATIC LANDING HOMEPAGE -->
   <div id="landingHome" class="landing-home">
     <!-- Hero Section -->
     <section id="hero" class="hero-section">
       <div class="hero-bg-grid" aria-hidden="true"></div>
+      <div class="hero-vignette" aria-hidden="true"></div>
       <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
       <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
 
@@ -55,15 +55,17 @@
         <div class="hero-copy">
           <div class="hero-eyebrow">
             <span class="pulse-dot" aria-hidden="true"></span>
-            <span>Healthcare Technology Prototype &bull; Blood Bank System</span>
+            <span>HemoVault &bull; Clinical Blood Bank Architecture</span>
           </div>
 
           <h1 class="hero-title">
-            Every Drop Matters. <span class="text-gradient-crimson">Every Life Counts.</span>
+            Every Drop <span class="text-gradient-crimson">Has a Journey.</span>
           </h1>
 
+          <p class="hero-lead">From donor to patient. Every unit matters.</p>
+
           <p class="hero-subtitle">
-            HemoVault brings donor management, blood inventory tracking, and hospital blood requests together in one organized digital platform.
+            An editorial blood bank management system uniting donor screening, blood bag traceability, shelf-life monitoring, compatibility reference, and verified hospital issuance.
           </p>
 
           <div class="hero-cta-group">
@@ -74,134 +76,206 @@
                 <polyline points="12 5 19 12 12 19"></polyline>
               </svg>
             </button>
-            <button type="button" id="heroAboutBtn" class="btn btn-outline-glass btn-lg" data-scroll-target="about">
+            <button type="button" id="heroAboutBtn" class="btn btn-outline-glass btn-lg" data-scroll-target="cta">
               <span>Learn More</span>
             </button>
           </div>
 
           <div class="hero-capabilities">
-            <span>8 ABO/Rh Blood Groups</span>
-            <span aria-hidden="true">&bull;</span>
-            <span>4 Component Types</span>
-            <span aria-hidden="true">&bull;</span>
-            <span>Offline LocalStorage Persistence</span>
+            <span>01 Donate</span>
+            <span aria-hidden="true">/</span>
+            <span>02 Process</span>
+            <span aria-hidden="true">/</span>
+            <span>03 Store</span>
+            <span aria-hidden="true">/</span>
+            <span>04 Match</span>
+            <span aria-hidden="true">/</span>
+            <span>05 Deliver</span>
           </div>
         </div>
 
-        <!-- CSS 3D Blood Drop Showcase + Floating Glass Cards -->
-        <div class="hero-visual" aria-label="HemoVault visual platform overview">
-          <div class="drop-stage">
-            <div class="orbit-ring orbit-ring-outer" aria-hidden="true"></div>
-            <div class="orbit-ring orbit-ring-inner" aria-hidden="true"></div>
-            <div class="drop-glow" aria-hidden="true"></div>
+        <!-- Central Cinematic Transparent Blood Bag Visual -->
+        <div class="hero-visual" aria-label="Animated transparent medical blood bag visualization">
+          <div class="bag-stage" id="heroBloodBagStage">
+            <div class="bag-ambient-glow" aria-hidden="true"></div>
+            <div class="bag-halo-ring" aria-hidden="true"></div>
 
-            <div class="blood-drop-3d" aria-hidden="true">
-              <div class="blood-drop-shape">
-                <span class="drop-specular"></span>
-                <span class="drop-rim"></span>
-              </div>
-              <div class="drop-core-ring"></div>
-            </div>
+            <svg class="blood-bag-svg" viewBox="0 0 420 520" role="img" aria-label="Transparent medical blood bag with animated flowing blood cells">
+              <defs>
+                <!-- Transparent PVC pouch glass & rim shading -->
+                <linearGradient id="pvcBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="rgba(255,255,255,0.16)" />
+                  <stop offset="42%" stop-color="rgba(255,255,255,0.04)" />
+                  <stop offset="100%" stop-color="rgba(255,255,255,0.11)" />
+                </linearGradient>
 
-            <div class="float-card float-card-1">
-              <div class="float-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
-                </svg>
-              </div>
-              <div>
-                <strong>Blood Inventory Management</strong>
-                <span>Unique bag IDs &amp; components</span>
-              </div>
-            </div>
+                <linearGradient id="pvcRimGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="rgba(255,255,255,0.52)" />
+                  <stop offset="50%" stop-color="rgba(255,255,255,0.14)" />
+                  <stop offset="100%" stop-color="rgba(255,255,255,0.34)" />
+                </linearGradient>
 
-            <div class="float-card float-card-2">
-              <div class="float-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                  <circle cx="9" cy="7" r="4"></circle>
-                </svg>
-              </div>
-              <div>
-                <strong>Donor Registration</strong>
-                <span>Vitals &amp; preliminary screening</span>
-              </div>
-            </div>
+                <linearGradient id="glassReflection" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="rgba(255,255,255,0.28)" />
+                  <stop offset="60%" stop-color="rgba(255,255,255,0.06)" />
+                  <stop offset="100%" stop-color="rgba(255,255,255,0)" />
+                </linearGradient>
 
-            <div class="float-card float-card-3">
-              <div class="float-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
-                </svg>
-              </div>
-              <div>
-                <strong>Hospital Requests</strong>
-                <span>Routine, urgent &amp; emergency</span>
-              </div>
-            </div>
+                <!-- Deep cinematic crimson blood gradients -->
+                <linearGradient id="bloodLiquidGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#e11d48" />
+                  <stop offset="28%" stop-color="#9f1239" />
+                  <stop offset="72%" stop-color="#6b0a22" />
+                  <stop offset="100%" stop-color="#380410" />
+                </linearGradient>
 
-            <div class="float-card float-card-4">
-              <div class="float-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <polyline points="12 6 12 12 16 14"></polyline>
-                </svg>
-              </div>
-              <div>
-                <strong>Expiry Monitoring</strong>
-                <span>Shelf-life alerts &amp; FEFO order</span>
-              </div>
-            </div>
+                <linearGradient id="bloodWaveBackGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#be123c" stop-opacity="0.72" />
+                  <stop offset="100%" stop-color="#4c0519" stop-opacity="0.95" />
+                </linearGradient>
+
+                <radialGradient id="rbcCellGrad" cx="35%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#fda4af" />
+                  <stop offset="45%" stop-color="#e11d48" />
+                  <stop offset="100%" stop-color="#4c0519" />
+                </radialGradient>
+
+                <radialGradient id="bagInnerGlow" cx="50%" cy="62%" r="48%">
+                  <stop offset="0%" stop-color="rgba(244, 63, 94, 0.35)" />
+                  <stop offset="100%" stop-color="rgba(136, 19, 34, 0)" />
+                </radialGradient>
+
+                <!-- Clip path to keep blood waves and floating cells strictly inside the sterile bag cavity -->
+                <clipPath id="bagCavityClip">
+                  <rect x="96" y="102" width="228" height="316" rx="34" />
+                </clipPath>
+
+                <!-- Donor medical tube path -->
+                <path id="donorTubePath" d="M 18 28 C 72 28, 128 32, 146 66 C 154 82, 154 96, 154 116" />
+                <!-- Outlet transfusion tube path -->
+                <path id="outletTubePath" d="M 262 430 C 262 468, 280 494, 344 504 L 408 508" />
+              </defs>
+
+              <!-- Donor Inlet Transparent Medical Tubing -->
+              <g class="medical-tubing">
+                <use href="#donorTubePath" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="14" stroke-linecap="round" />
+                <use href="#donorTubePath" fill="none" stroke="rgba(92,10,27,0.78)" stroke-width="8" stroke-linecap="round" />
+                <use href="#donorTubePath" fill="none" stroke="rgba(255,255,255,0.34)" stroke-width="2" stroke-linecap="round" transform="translate(-1,-2)" />
+
+                <!-- Flowing red blood cells traveling through donor inlet tubing -->
+                <g class="tube-cells-group">
+                  <circle r="3.4" fill="url(#rbcCellGrad)">
+                    <animateMotion dur="3.4s" repeatCount="indefinite" begin="0s">
+                      <mpath href="#donorTubePath" />
+                    </animateMotion>
+                  </circle>
+                  <circle r="2.8" fill="url(#rbcCellGrad)" opacity="0.9">
+                    <animateMotion dur="3.4s" repeatCount="indefinite" begin="-0.85s">
+                      <mpath href="#donorTubePath" />
+                    </animateMotion>
+                  </circle>
+                  <circle r="3.2" fill="url(#rbcCellGrad)">
+                    <animateMotion dur="3.4s" repeatCount="indefinite" begin="-1.7s">
+                      <mpath href="#donorTubePath" />
+                    </animateMotion>
+                  </circle>
+                  <circle r="2.6" fill="url(#rbcCellGrad)" opacity="0.85">
+                    <animateMotion dur="3.4s" repeatCount="indefinite" begin="-2.55s">
+                      <mpath href="#donorTubePath" />
+                    </animateMotion>
+                  </circle>
+                </g>
+              </g>
+
+              <!-- Outlet Transparent Medical Tubing -->
+              <g class="medical-tubing">
+                <use href="#outletTubePath" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="13" stroke-linecap="round" />
+                <use href="#outletTubePath" fill="none" stroke="rgba(82,8,24,0.75)" stroke-width="7" stroke-linecap="round" />
+                <use href="#outletTubePath" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.8" stroke-linecap="round" transform="translate(0,-2)" />
+
+                <g class="tube-cells-group">
+                  <circle r="3.1" fill="url(#rbcCellGrad)">
+                    <animateMotion dur="3.8s" repeatCount="indefinite" begin="-0.4s">
+                      <mpath href="#outletTubePath" />
+                    </animateMotion>
+                  </circle>
+                  <circle r="2.6" fill="url(#rbcCellGrad)" opacity="0.88">
+                    <animateMotion dur="3.8s" repeatCount="indefinite" begin="-1.65s">
+                      <mpath href="#outletTubePath" />
+                    </animateMotion>
+                  </circle>
+                  <circle r="3.0" fill="url(#rbcCellGrad)">
+                    <animateMotion dur="3.8s" repeatCount="indefinite" begin="-2.85s">
+                      <mpath href="#outletTubePath" />
+                    </animateMotion>
+                  </circle>
+                </g>
+              </g>
+
+              <!-- Top Hanger Flap & Sterile Eyelet -->
+              <path d="M 128 66 L 292 66 C 314 66 328 78 332 98 L 88 98 C 92 78 106 66 128 66 Z" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />
+              <rect x="192" y="74" width="36" height="12" rx="6" fill="#060a14" stroke="rgba(255,255,255,0.28)" stroke-width="1.4" />
+
+              <!-- Outer Sterile PVC Weld Flange -->
+              <rect x="86" y="92" width="248" height="336" rx="42" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.18)" stroke-width="1.5" />
+
+              <!-- Inlet Port Collar -->
+              <rect x="142" y="88" width="24" height="22" rx="4" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" />
+              <!-- Secondary Sample Port -->
+              <rect x="248" y="88" width="24" height="18" rx="4" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" />
+
+              <!-- Inner Bag Glass Background -->
+              <rect x="96" y="102" width="228" height="316" rx="34" fill="url(#pvcBodyGrad)" />
+
+              <!-- Animated Blood Liquid Inside Bag Cavity -->
+              <g clip-path="url(#bagCavityClip)">
+                <rect x="96" y="102" width="228" height="316" fill="url(#bagInnerGlow)" />
+
+                <!-- Slowly rising & breathing liquid level wrapper -->
+                <g class="bag-liquid-level">
+                  <!-- Back wave layer (period = 260px, extends well past right edge x=324) -->
+                  <path class="blood-wave blood-wave-back" fill="url(#bloodWaveBackGrad)"
+                    d="M 40 212 Q 105 196 170 212 T 300 212 T 430 212 T 560 212 T 690 212 L 690 480 L 40 480 Z" />
+                  <!-- Front wave layer (period = 280px, extends well past right edge x=324) -->
+                  <path class="blood-wave blood-wave-front" fill="url(#bloodLiquidGrad)"
+                    d="M 40 218 Q 110 232 180 218 T 320 218 T 460 218 T 600 218 T 740 218 L 740 480 L 40 480 Z" />
+                  <!-- Bright meniscus surface rim -->
+                  <path class="blood-wave blood-wave-front" fill="none" stroke="rgba(253,164,175,0.45)" stroke-width="2"
+                    d="M 40 218 Q 110 232 180 218 T 320 218 T 460 218 T 600 218 T 740 218" />
+                </g>
+
+                <!-- Floating red blood cells suspended inside the bag -->
+                <g class="bag-floating-cells">
+                  <circle class="bag-rbc bag-rbc-1" cx="145" cy="340" r="5" fill="url(#rbcCellGrad)" />
+                  <circle class="bag-rbc bag-rbc-2" cx="210" cy="370" r="3.8" fill="url(#rbcCellGrad)" />
+                  <circle class="bag-rbc bag-rbc-3" cx="268" cy="325" r="4.6" fill="url(#rbcCellGrad)" />
+                  <circle class="bag-rbc bag-rbc-4" cx="176" cy="292" r="3.2" fill="url(#rbcCellGrad)" />
+                  <circle class="bag-rbc bag-rbc-5" cx="242" cy="278" r="4.2" fill="url(#rbcCellGrad)" />
+                  <circle class="bag-rbc bag-rbc-6" cx="128" cy="264" r="3.0" fill="url(#rbcCellGrad)" />
+                </g>
+              </g>
+
+              <!-- Translucent Medical Bag Label -->
+              <g class="bag-label-card">
+                <rect x="120" y="274" width="180" height="106" rx="10" fill="rgba(9, 13, 24, 0.56)" stroke="rgba(255,255,255,0.22)" stroke-width="1" />
+                <text x="134" y="297" fill="rgba(255,255,255,0.9)" font-size="10.5" font-weight="700" letter-spacing="1.4">HEMOVAUT STERILE UNIT</text>
+                <line x1="134" y1="306" x2="286" y2="306" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+                <text x="134" y="327" fill="#fda4af" font-size="12" font-weight="700">WHOLE BLOOD &bull; CPD-A1</text>
+                <text x="134" y="346" fill="rgba(203,213,225,0.78)" font-size="9.5" letter-spacing="0.6">CLOSED COLD-CHAIN SYSTEM</text>
+                <rect x="134" y="357" width="66" height="10" rx="2" fill="rgba(255,255,255,0.14)" />
+                <text x="286" y="366" text-anchor="end" fill="rgba(255,255,255,0.72)" font-size="9.5" font-family="monospace">450 mL</text>
+              </g>
+
+              <!-- Volumetric PVC Specular Reflections & Edge Rim -->
+              <path d="M 110 120 C 110 112 118 108 134 108 L 154 108 C 136 160 134 295 142 406 L 122 406 C 112 406 108 398 108 386 Z" fill="url(#glassReflection)" opacity="0.72" />
+              <path d="M 294 126 C 306 130 310 140 310 154 L 310 374 C 310 388 304 398 294 402" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2.5" stroke-linecap="round" />
+              <rect x="96" y="102" width="228" height="316" rx="34" fill="none" stroke="url(#pvcRimGrad)" stroke-width="2" />
+
+              <!-- Bottom Spike Ports -->
+              <rect x="144" y="418" width="28" height="22" rx="4" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.28)" stroke-width="1.2" />
+              <rect x="248" y="418" width="28" height="22" rx="4" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" />
+            </svg>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="landing-section">
-      <div class="landing-container">
-        <div class="section-head" data-reveal>
-          <span class="section-eyebrow">About HemoVault</span>
-          <h2 class="section-title">Technology Designed for Better Blood Bank Management</h2>
-          <p class="section-subtitle">
-            HemoVault is a web-based educational prototype designed to organize essential blood bank operations through a unified interface.
-          </p>
-        </div>
-
-        <div class="about-grid">
-          <article class="glass-card benefit-card" data-reveal>
-            <div class="feature-icon-box" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                <circle cx="8.5" cy="7" r="4"></circle>
-                <polyline points="17 11 19 13 23 9"></polyline>
-              </svg>
-            </div>
-            <h3>Organized Donor Records</h3>
-            <p>Maintain structured donor profiles, vitals, cooldown intervals, preliminary screening results, and linked donation history in one searchable registry.</p>
-          </article>
-
-          <article class="glass-card benefit-card" data-reveal>
-            <div class="feature-icon-box" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
-                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-                <line x1="12" y1="22.08" x2="12" y2="12"></line>
-              </svg>
-            </div>
-            <h3>Efficient Inventory Tracking</h3>
-            <p>Assign unique bag IDs across Whole Blood, Packed RBC, Platelets, and FFP with validated status transitions and automatic expiry monitoring.</p>
-          </article>
-
-          <article class="glass-card benefit-card" data-reveal>
-            <div class="feature-icon-box" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
-              </svg>
-            </div>
-            <h3>Structured Hospital Request Management</h3>
-            <p>Prioritize Routine, Urgent, and Emergency requests with FEFO unit sorting, strict bag validation, and accurate fulfilment counts.</p>
-          </article>
         </div>
       </div>
     </section>

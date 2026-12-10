@@ -78,7 +78,7 @@
   }
 
   function initSectionSpy() {
-    const sections = ['hero', 'about', 'dashboardWorkspace']
+    const sections = ['hero', 'dashboardWorkspace']
       .map(id => document.getElementById(id))
       .filter(Boolean);
     const navLinks = Array.from(document.querySelectorAll('.site-nav-link[data-scroll-target]'));
